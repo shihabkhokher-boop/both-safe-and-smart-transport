@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT FLOW 3D — Smarter Roads. Safer Journeys. | Jabalpur</title>
+  <meta name="description" content="Next-generation 3D AI Smart Mobility & Road Safety Platform for Jabalpur, Madhya Pradesh." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Status Strip -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="strip-left">
+        <span><i class="fa-solid fa-location-crosshairs text-emerald"></i> Jabalpur, MP Smart Mobility Grid</span>
+        <span id="backend-badge" class="pill pill-demo"><i class="fa-solid fa-cube"></i> Browser 3D Demo (Sample Data)</span>
+      </div>
+      <div class="strip-right">
+        <button id="btn-tutorial" class="icon-btn" title="Interactive Tutorial"><i class="fa-solid fa-graduation-cap"></i> Tutorial</button>
+        <button id="btn-help" class="icon-btn" title="Help & Guide"><i class="fa-solid fa-circle-question"></i> Help</button>
+        <button id="btn-feedback" class="icon-btn" title="Send Feedback"><i class="fa-solid fa-comment-dots"></i> Feedback</button>
+        <button id="btn-theme" class="icon-btn" title="Toggle Dark/Light Mode"><i class="fa-solid fa-sun"></i> Light</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glassmorphic Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-page="home">
+        <div class="brand-logo"><i class="fa-solid fa-route"></i></div>
+        <div>
+          <span class="brand-title">PROJECT FLOW</span>
+          <span class="brand-sub">Smarter Roads. Safer Journeys.</span>
+        </div>
+      </a>
+
+      <div class="nav-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="global-search" placeholder="Search Jabalpur roads, schools, hazards..." aria-label="Search Jabalpur locations" />
+        <div id="search-results" class="search-dropdown hidden"></div>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#home" class="nav-link active" data-page="home">Home</a>
+        <a href="#city3d" class="nav-link" data-page="city3d">3D City Map</a>
+        <a href="#dashboard" class="nav-link" data-page="dashboard">Traffic AI</a>
+        <a href="#signal3d" class="nav-link" data-page="signal3d">3D Signal</a>
+        <a href="#hazard" class="nav-link" data-page="hazard">Report Hazard</a>
+        <a href="#routes" class="nav-link" data-page="routes">Safe Routes</a>
+        <a href="#reports3d" class="nav-link" data-page="reports3d">3D Reports</a>
+        <a href="#assistant" class="nav-link" data-page="assistant">FLOW AI</a>
+        <a href="#admin" class="nav-link" data-page="admin">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <main>
+    <!-- ==================== 1. HOMEPAGE (3D SMART CITY HERO) ==================== -->
+    <section id="page-home" class="page active">
+      <div class="hero-3d-wrap">
+        <canvas id="hero-city-canvas" aria-label="Interactive 3D Smart City Scene"></canvas>
+        <div class="hero-overlay container">
+          <div class="hero-copy glass-card">
+            <span class="pill pill-emerald"><i class="fa-solid fa-sparkles"></i> Next-Gen 3D Smart Mobility • Jabalpur</span>
+            <h1>Future of Live <span class="gradient-text">Optimised</span> Ways</h1>
+            <p>
+              Explore an interactive 3D digital twin of Jabalpur's corridors. Simulate AI traffic signals, detect stray cattle &amp; potholes from photos, and plan safer school commutes.
+            </p>
+            <div class="hero-btns">
+              <button class="btn btn-electric" data-goto="city3d"><i class="fa-solid fa-cubes"></i> Explore 3D City Map</button>
+              <button class="btn btn-emerald" data-goto="hazard"><i class="fa-solid fa-camera"></i> Report Hazard</button>
+              <button class="btn btn-glass" data-goto="signal3d"><i class="fa-solid fa-traffic-light"></i> 3D Signal Sim</button>
+            </div>
+          </div>
+
+          <div class="hero-stats glass-card">
+            <div class="card-head-row">
+              <strong><i class="fa-solid fa-satellite-dish text-electric"></i> Mobility Snapshot</strong>
+              <span class="pill pill-warn">DEMO DATA</span>
+            </div>
+            <div class="mini-kpi-grid">
+              <div class="mini-kpi">
+                <span>Avg City Density</span>
+                <strong id="home-density" class="text-electric">64%</strong>
+                <small>Teen Patti • Russell</small>
+              </div>
+              <div class="mini-kpi">
+                <span>Submitted Hazards</span>
+                <strong id="home-reports-count" class="text-amber">5</strong>
+                <small>Citizen + AI Verified</small>
+              </div>
+              <div class="mini-kpi">
+                <span>AI Signal Gain</span>
+                <strong class="text-emerald">-31% Wait</strong>
+                <small>Adaptive Green Split</small>
+              </div>
+              <div class="mini-kpi">
+                <span>Accident Hotspots</span>
+                <strong class="text-danger">5 Zones</strong>
+                <small>Shastri • Madan Mahal</small>
+              </div>
+            </div>
+            <p class="hero-hint"><i class="fa-solid fa-hand-pointer"></i> Drag the 3D city background to orbit • Scroll to zoom</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section-pad">
+        <div class="section-title">
+          <h2>Smart-City Modules for Jabalpur</h2>
+          <p>Every button, 3D scene, chart, and map below is interactive.</p>
+        </div>
+        <div class="grid-3">
+          <div class="glass-card feature-tile" data-goto="city3d">
+            <div class="tile-icon bg-electric"><i class="fa-solid fa-city"></i></div>
+            <h3>3D Smart City Map</h3>
+            <p>Orbit Jabalpur's 3D corridors, toggle congestion heatmaps, and click landmarks or hazard pins.</p>
+          </div>
+          <div class="glass-card feature-tile" data-goto="signal3d">
+            <div class="tile-icon bg-emerald"><i class="fa-solid fa-traffic-light"></i></div>
+            <h3>3D Signal Simulator</h3>
+            <p>Watch 3D vehicles respond to live Red/Yellow/Green lights and test AI adaptive timing.</p>
+          </div>
+          <div class="glass-card feature-tile" data-goto="hazard">
+            <div class="tile-icon bg-amber"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h3>AI Hazard Detection</h3>
+            <p>Upload photos of potholes, stray cattle, or broken signals for automated AI categorisation.</p>
+          </div>
+          <div class="glass-card feature-tile" data-goto="routes">
+            <div class="tile-icon bg-electric"><i class="fa-solid fa-school"></i></div>
+            <h3>Safe School Commute</h3>
+            <p>Compare color-coded routes to Jabalpur schools with hazard overlays and safety caveats.</p>
+          </div>
+          <div class="glass-card feature-tile" data-goto="reports3d">
+            <div class="tile-icon bg-emerald"><i class="fa-solid fa-chart-column"></i></div>
+            <h3>3D Reports &amp; PDF</h3>
+            <p>Inspect interactive 3D bar charts, weekly trends, and download a formatted PDF report.</p>
+          </div>
+          <div class="glass-card feature-tile" data-goto="assistant">
+            <div class="tile-icon bg-purple"><i class="fa-solid fa-robot"></i></div>
+            <h3>FLOW AI Assistant</h3>
+            <p>Ask natural-language questions about Jabalpur traffic, road signs, and active hazards.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. INTERACTIVE 3D SMART CITY MAP ==================== -->
+    <section id="page-city3d" class="page">
+      <div class="container section-pad">
+        <div class="page-head">
+          <div>
+            <span class="pill pill-warn">3D DIGITAL TWIN + SAMPLE GEO-DATA</span>
+            <h2>Interactive 3D Smart City Map</h2>
+            <p>Drag to rotate, scroll to zoom, switch viewing modes, or click 3D markers for Jabalpur traffic &amp; hazard info.</p>
+          </div>
+          <div class="btn-group">
+            <button class="chip active" data-citymode="standard">Standard 3D</button>
+            <button class="chip" data-citymode="heatmap">Congestion Heatmap</button>
+            <button class="chip" data-citymode="hazards">Hazards &amp; Hotspots</button>
+            <button class="chip" data-citymode="osm">Real OpenStreetMap</button>
+          </div>
+        </div>
+
+        <div class="grid-city">
+          <div class="glass-card canvas-panel">
+            <canvas id="city-map-canvas" class="three-canvas"></canvas>
+            <div id="city-osm-map" class="leaflet-box hidden"></div>
+            <div class="canvas-controls">
+              <button id="city-zoom-in" class="btn-mini"><i class="fa-solid fa-plus"></i></button>
+              <button id="city-zoom-out" class="btn-mini"><i class="fa-solid fa-minus"></i></button>
+              <button id="city-reset-cam" class="btn-mini"><i class="fa-solid fa-rotate"></i> Reset View</button>
+            </div>
+          </div>
+
+          <div class="glass-card info-drawer">
+            <h3><i class="fa-solid fa-circle-info text-electric"></i> Selected Location</h3>
+            <div id="city-location-info" class="location-detail">
+              <p class="muted">Click any glowing node on the 3D map (or choose below) to inspect live simulated density and reported hazards.</p>
+            </div>
+            <hr class="divider" />
+            <h4>Jabalpur Nodes (Click to Focus)</h4>
+            <div id="city-node-list" class="node-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SMART TRAFFIC DASHBOARD ==================== -->
+    <section id="page-dashboard" class="page">
+      <div class="container section-pad">
+        <div class="page-head">
+          <div>
+            <span class="pill pill-warn">SIMULATED TRAFFIC FEED + AI PREDICTION</span>
+            <h2>Smart Traffic Dashboard</h2>
+            <p>Select a Jabalpur road corridor and adjust simulation parameters to forecast congestion.</p>
+          </div>
+        </div>
+
+        <div class="glass-card controls-bar">
+          <div class="form-group">
+            <label for="dash-road">Sample Jabalpur Road</label>
+            <select id="dash-road">
+              <option value="teen_patti">Teen Patti Chowk (Civic Centre)</option>
+              <option value="russell_chowk">Russell Chowk</option>
+              <option value="madan_mahal">Madan Mahal Underbridge</option>
+              <option value="ranital">Ranital Chowk</option>
+              <option value="vijay_nagar">Vijay Nagar Square</option>
+              <option value="adhartal">Adhartal Tiraha</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dash-hour">Hour: <strong id="dash-hour-val">09:00</strong></label>
+            <input type="range" id="dash-hour" min="6" max="22" value="9" />
+          </div>
+          <div class="form-group">
+            <label for="dash-weather">Condition</label>
+            <select id="dash-weather">
+              <option value="clear">Clear Weather</option>
+              <option value="rain">Monsoon Rain</option>
+              <option value="cattle">Stray Cattle Obstruction</option>
+              <option value="festival">Market / Festival Rush</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dash-volume">Vehicle Volume: <strong id="dash-vol-val">68%</strong></label>
+            <input type="range" id="dash-volume" min="15" max="100" value="68" />
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="glass-card kpi-box"><span>Traffic Density</span><strong id="kpi-density">75%</strong><small id="kpi-level" class="pill pill-danger">High</small></div>
+          <div class="glass-card kpi-box"><span>Signal Status</span><strong id="kpi-signal" class="text-emerald">Adaptive</strong><small id="kpi-split">48s / 22s Green</small></div>
+          <div class="glass-card kpi-box"><span>Fixed Timer Wait</span><strong id="kpi-fixed">98s</strong><small>Baseline 60s/60s</small></div>
+          <div class="glass-card kpi-box"><span>AI Predicted Wait</span><strong id="kpi-ai" class="text-emerald">62s</strong><small id="kpi-saved">37% Reduction</small></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card">
+            <div class="card-head-row"><h3>Hourly Congestion Forecast</h3><span class="pill pill-demo">AI Curve</span></div>
+            <canvas id="hourlyTrafficChart" height="200"></canvas>
+          </div>
+          <div class="glass-card">
+            <div class="card-head-row"><h3>Daily Corridor Comparison</h3><span class="pill pill-demo">Sample Week</span></div>
+            <canvas id="dailyTrafficChart" height="200"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 3D SMART TRAFFIC SIGNAL SIMULATOR ==================== -->
+    <section id="page-signal3d" class="page">
+      <div class="container section-pad">
+        <div class="page-head">
+          <div>
+            <span class="pill pill-emerald">INTERACTIVE 3D INTERSECTION</span>
+            <h2>3D Smart Traffic Signal Simulator</h2>
+            <p>Watch 3D vehicles queue and cross an intersection with live Red, Yellow, and Green signals. Toggle AI Adaptive mode to compare wait times.</p>
+          </div>
+        </div>
+
+        <div class="grid-city">
+          <div class="glass-card canvas-panel">
+            <canvas id="signal-3d-canvas" class="three-canvas"></canvas>
+            <div class="signal-hud">
+              <div class="hud-lights">
+                <span id="hud-red" class="hud-bulb red"></span>
+                <span id="hud-yellow" class="hud-bulb yellow"></span>
+                <span id="hud-green" class="hud-bulb green active"></span>
+              </div>
+              <div>
+                <strong id="hud-phase">North-South: GREEN</strong>
+                <small id="hud-timer">10s remaining</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3>Signal &amp; Density Controls</h3>
+            <div class="form-group">
+              <label for="sig-density">Incoming Vehicle Density: <strong id="sig-density-label">High (75%)</strong></label>
+              <input type="range" id="sig-density" min="20" max="100" value="75" />
+            </div>
+            <div class="form-group">
+              <label for="sig-mode">Controller Mode</label>
+              <select id="sig-mode">
+                <option value="adaptive">AI Adaptive Timing (Recommended)</option>
+                <option value="fixed">Fixed 60s / 60s Timer</option>
+              </select>
+            </div>
+            <div class="before-after-box">
+              <div><span>Before (Fixed)</span><strong id="sig-before">94s avg wait</strong></div>
+              <div><span>After (AI Adaptive)</span><strong id="sig-after" class="text-emerald">59s avg wait</strong></div>
+            </div>
+            <canvas id="signalCompareChart" height="170"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. AI ROAD HAZARD DETECTION ==================== -->
+    <section id="page-hazard" class="page">
+      <div class="container section-pad">
+        <div class="page-head">
+          <div>
+            <span class="pill pill-emerald">COMPUTER VISION + CITIZEN REPORTING</span>
+            <h2>AI Road Hazard Detection</h2>
+            <p>Upload a road photo, pin a Jabalpur location, and let our AI classifier categorise potholes, stray cattle, broken signals, or waterlogging.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <form id="hazard-form" class="glass-card">
+            <div class="form-group">
+              <label for="hazard-file">1. Upload Road Image</label>
+              <div class="dropzone">
+                <input type="file" id="hazard-file" accept="image/*" />
+                <div id="dropzone-text"><i class="fa-solid fa-cloud-arrow-up"></i><p>Drop or select photo (e.g., pothole.jpg, cattle.png)</p></div>
+                <img id="hazard-preview" class="preview-img hidden" alt="Uploaded hazard preview" />
+              </div>
+            </div>
+
+            <div id="vision-box" class="vision-box hidden">
+              <div class="card-head-row">
+                <strong><i class="fa-solid fa-brain text-electric"></i> AI Classification Result</strong>
+                <span id="vision-confidence" class="pill pill-emerald hidden"></span>
+              </div>
+              <p id="vision-summary"></p>
+            </div>
+
+            <div class="grid-2-sm">
+              <div class="form-group">
+                <label for="hazard-cat">2. Hazard Category</label>
+                <select id="hazard-cat" required>
+                  <option value="Pothole">Pothole / Damaged Road</option>
+                  <option value="Stray Cattle">Stray Cattle</option>
+                  <option value="Broken Signal">Broken Traffic Signal</option>
+                  <option value="Waterlogging">Waterlogging</option>
+                  <option value="Damaged Road">Road Collapse / Debris</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="hazard-loc">3. Jabalpur Location</label>
+                <select id="hazard-loc" required>
+                  <option value="Teen Patti Chowk">Teen Patti Chowk</option>
+                  <option value="Russell Chowk">Russell Chowk</option>
+                  <option value="Madan Mahal Underbridge">Madan Mahal Underbridge</option>
+                  <option value="Shastri Bridge">Shastri Bridge</option>
+                  <option value="Ranital Chowk">Ranital Chowk</option>
+                  <option value="Vijay Nagar">Vijay Nagar</option>
+                  <option value="Adhartal">Adhartal</option>
+                  <option value="Civil Lines">Civil Lines</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="hazard-desc">4. Description</label>
+              <textarea id="hazard-desc" rows="3" placeholder="Describe lane blockage, nearby school, or urgency..." required></textarea>
+            </div>
+
+            <div class="grid-2-sm">
+              <div class="form-group"><label for="hazard-lat">Latitude</label><input type="text" id="hazard-lat" value="23.1645" readonly /></div>
+              <div class="form-group"><label for="hazard-lng">Longitude</label><input type="text" id="hazard-lng" value="79.9322" readonly /></div>
+            </div>
+
+            <button type="submit" class="btn btn-emerald btn-full"><i class="fa-solid fa-paper-plane"></i> Submit Hazard Report</button>
+          </form>
+
+          <div class="glass-card">
+            <h3>Click Map to Pin Exact Location</h3>
+            <div id="hazard-map" class="leaflet-box-sm"></div>
+            <h4 style="margin-top:1rem;">Recent Submitted Reports</h4>
+            <div id="recent-hazards-list" class="recent-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SAFE SCHOOL COMMUTE PLANNER ==================== -->
+    <section id="page-routes" class="page">
+      <div class="container section-pad">
+        <div class="page-head">
+          <div>
+            <span class="pill pill-emerald">ROUTE SAFETY COMPARISON</span>
+            <h2>Safe School Commute Planner</h2>
+            <p>Compare alternative routes to Jabalpur schools using reported hazards and simulated accident hotspot overlays.</p>
+          </div>
+        </div>
+
+        <div class="glass-card controls-bar">
+          <div class="form-group">
+            <label for="route-start">Starting Area</label>
+            <select id="route-start">
+              <option value="vijay_nagar">Vijay Nagar</option>
+              <option value="adhartal">Adhartal</option>
+              <option value="napier_town">Napier Town</option>
+              <option value="wright_town">Wright Town</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="route-end">Destination School</label>
+            <select id="route-end">
+              <option value="st_aloysius">St. Aloysius Sr. Sec. School (Sadar)</option>
+              <option value="christ_church">Christ Church Boys' School (Civil Lines)</option>
+              <option value="dps_mandla">Delhi Public School (Mandla Road)</option>
+              <option value="kv_gcf">Kendriya Vidyalaya (GCF Estate)</option>
+            </select>
+          </div>
+          <div class="form-group" style="display:flex;align-items:flex-end;">
+            <button id="btn-compare-routes" class="btn btn-electric btn-full"><i class="fa-solid fa-route"></i> Compare Routes</button>
+          </div>
+        </div>
+
+        <div class="disclaimer-banner">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span><strong>Safety Notice:</strong> Distances and travel times are simulated estimates. No route can be guaranteed 100% safe; always verify live road conditions and school crossing guards.</span>
+        </div>
+
+        <div class="grid-2">
+          <div id="routes-cards" class="routes-stack"></div>
+          <div class="glass-card">
+            <h3>Color-Coded Route &amp; Hazard Map</h3>
+            <div id="routes-map" class="leaflet-box-md"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. 3D REPORTS & ANALYTICS ==================== -->
+    <section id="page-reports3d" class="page">
+      <div class="container section-pad">
+        <div class="page-head">
+          <div>
+            <span class="pill pill-electric">3D VISUALISATION + PDF EXPORT</span>
+            <h2>3D Reports &amp; Analytics</h2>
+            <p>Interactive 3D hazard bar chart, weekly/monthly trends, and one-click PDF summary download.</p>
+          </div>
+          <button id="btn-download-pdf" class="btn btn-emerald"><i class="fa-solid fa-file-pdf"></i> Download PDF Report</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card canvas-panel">
+            <div class="card-head-row"><h3>Interactive 3D Hazard Bar Chart</h3><span class="pill pill-demo">Three.js 3D</span></div>
+            <canvas id="reports-3d-canvas" class="three-canvas-sm"></canvas>
+          </div>
+          <div class="glass-card">
+            <div class="card-head-row"><h3>Weekly vs Monthly Hazard Reports</h3><span class="pill pill-demo">Sample Trend</span></div>
+            <canvas id="weeklyMonthlyChart" height="220"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card" style="margin-top:1.5rem;">
+          <div class="card-head-row"><h3>Signal Performance: Fixed vs AI Adaptive</h3><span class="pill pill-demo">Simulated Benchmark</span></div>
+          <canvas id="signalPerfChart" height="110"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. FLOW AI ASSISTANT ==================== -->
+    <section id="page-assistant" class="page">
+      <div class="container section-pad">
+        <div class="page-head">
+          <div>
+            <span class="pill pill-demo">FLOW AI • DEMO NLP ASSISTANT</span>
+            <h2>FLOW AI Traffic Assistant</h2>
+            <p>Ask about Jabalpur traffic, school commutes, road signs, or how to submit a hazard report.</p>
+          </div>
+        </div>
+
+        <div class="glass-card chat-shell">
+          <div id="chat-log" class="chat-log">
+            <div class="msg bot">
+              <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+              <div class="msg-body"><span class="ai-tag">Demo AI</span> Namaste! I am <strong>FLOW AI</strong>. Ask me about Teen Patti congestion, stray cattle alerts, school routes, or traffic sign meanings.</div>
+            </div>
+          </div>
+          <div class="quick-chips">
+            <button class="prompt-btn">Traffic at Teen Patti Chowk?</button>
+            <button class="prompt-btn">Where are stray cattle reported?</button>
+            <button class="prompt-btn">School commute tips for Sadar</button>
+            <button class="prompt-btn">Explain flashing amber signal</button>
+          </div>
+          <form id="chat-form" class="chat-bar">
+            <input type="text" id="chat-input" placeholder="Type your question..." required />
+            <button type="submit" class="btn btn-electric"><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. ADMIN DASHBOARD (ACCESS CONTROLLED) ==================== -->
+    <section id="page-admin" class="page">
+      <div class="container section-pad">
+        <div class="page-head">
+          <div>
+            <span class="pill pill-electric">ACCESS-CONTROLLED CONSOLE</span>
+            <h2>Municipal Admin Dashboard</h2>
+            <p>Manage submitted reports, filter by category/status, and inspect location-wise analytics.</p>
+          </div>
+          <button id="btn-admin-lock" class="btn btn-glass hidden"><i class="fa-solid fa-lock"></i> Lock Admin</button>
+        </div>
+
+        <!-- Passcode Gate -->
+        <div id="admin-gate" class="glass-card admin-gate">
+          <i class="fa-solid fa-shield-halved text-electric" style="font-size:2.2rem;"></i>
+          <h3>Admin Authentication Required</h3>
+          <p>Ordinary commuters cannot modify official report statuses. Enter Demo Admin PIN: <code>2026</code></p>
+          <form id="admin-login-form" class="gate-form">
+            <input type="password" id="admin-pin" placeholder="Enter PIN (2026)" required />
+            <button type="submit" class="btn btn-electric">Unlock Console</button>
+          </form>
+        </div>
+
+        <div id="admin-content" class="hidden">
+          <div class="kpi-row">
+            <div class="glass-card kpi-box"><span>Total Reports</span><strong id="adm-total">0</strong></div>
+            <div class="glass-card kpi-box"><span>Pending</span><strong id="adm-pending" class="text-amber">0</strong></div>
+            <div class="glass-card kpi-box"><span>Reviewed</span><strong id="adm-reviewed" class="text-electric">0</strong></div>
+            <div class="glass-card kpi-box"><span>Resolved</span><strong id="adm-resolved" class="text-emerald">0</strong></div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:1.5rem;">
+            <div class="glass-card"><h3>Reports by Category</h3><canvas id="admCatChart" height="170"></canvas></div>
+            <div class="glass-card"><h3>Reports by Location</h3><canvas id="admLocChart" height="170"></canvas></div>
+          </div>
+
+          <div class="glass-card">
+            <div class="admin-toolbar">
+              <select id="adm-filter-cat">
+                <option value="all">All Categories</option>
+                <option value="Pothole">Pothole</option>
+                <option value="Stray Cattle">Stray Cattle</option>
+                <option value="Broken Signal">Broken Signal</option>
+                <option value="Waterlogging">Waterlogging</option>
+                <option value="Damaged Road">Damaged Road</option>
+              </select>
+              <select id="adm-filter-status">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Reviewed">Reviewed</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+              <button id="adm-reset" class="btn btn-glass">Reset Sample Data</button>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Category</th><th>Location</th><th>Description</th><th>Status</th><th>Update</th></tr></thead>
+                <tbody id="adm-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tutorial / Feedback Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="glass-card modal-box">
+      <div class="card-head-row">
+        <h3 id="modal-title">Quick Tutorial</h3>
+        <button id="modal-close" class="btn-mini"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>PROJECT FLOW 3D</strong> — Smarter Roads. Safer Journeys. | Jabalpur, MP</span>
+      <span class="muted">Demo &amp; simulated traffic datasets are clearly labelled. Citizen reports persist locally/SQLite.</span>
+    </div>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- App Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/three-scenes.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
